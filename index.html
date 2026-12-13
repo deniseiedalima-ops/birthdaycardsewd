@@ -70,6 +70,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
 .gift.open{animation:none}
 .gift.open .lid{transform:translate(-40px,-190px) rotate(-38deg);opacity:0}
 .gift.open .glow{transform:translate(-50%,40%) scale(40);opacity:0}
+.intro[hidden]{display:none}
 .intro.gone{opacity:0;transform:scale(.85) translateY(40px);pointer-events:none}
 
 /* ---------- parchment ---------- */
@@ -124,7 +125,9 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
 .note{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-@media(max-width:440px){.voucher{grid-template-columns:1fr;justify-items:center;text-align:center}.msg p{text-align:left}}
+@media(max-width:600px){.stage{padding-top:84px}}
+@media(max-width:440px){.msg p{text-align:left}.voucher{gap:14px;padding:16px 14px}.voucher .stamp{width:74px;height:74px}.stamp b{font-size:21px}.voucher h2{font-size:15px}.voucher p{font-size:15px}.voucher .remind{font-size:14px}}
+@media(max-width:330px){.voucher{grid-template-columns:1fr;justify-items:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -278,7 +281,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
   const pt = e => { const r = sc.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
   function scratchTo(p) {
     sx.globalCompositeOperation = "destination-out";
-    sx.lineWidth = 38; sx.lineCap = sx.lineJoin = "round";
+    sx.lineWidth = Math.max(38, Math.min(56, sc.clientHeight * .28)); sx.lineCap = sx.lineJoin = "round";
     sx.beginPath(); sx.moveTo((last || p).x, (last || p).y); sx.lineTo(p.x + .1, p.y); sx.stroke();
     last = p;
     if (++moves % 8 === 0) checkCleared();
@@ -287,7 +290,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
     const data = sx.getImageData(0, 0, sc.width, sc.height).data;
     let clear = 0, total = 0;
     for (let i = 3; i < data.length; i += 4 * 24) { total++; if (data[i] < 40) clear++; }
-    if (clear / total > .5) reveal();
+    if (clear / total > .45) reveal();
   }
   function reveal() {
     if (revealed) return; revealed = true; scratching = false;
