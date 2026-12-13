@@ -12,6 +12,12 @@ https://SEU-LINK.vercel.app/#Joao
 https://SEU-LINK.vercel.app/#Maria%20Clara
 ```
 
+Para enviar **sem o desconto** (só a carta, sem a raspadinha), acrescente `/sem-desconto` depois do nome:
+
+```
+https://SEU-LINK.vercel.app/#Milena/sem-desconto
+```
+
 Sem nome, o card mostra "Happy Birthday, my friend!".
 
 ## Arquivos
