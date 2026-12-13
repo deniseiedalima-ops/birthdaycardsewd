@@ -188,7 +188,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
   let hashText = "";
   try { hashText = decodeURIComponent((location.hash || "").slice(1)); } catch { hashText = (location.hash || "").slice(1); }
   const hashParts = hashText.split("/");
-  const noGift = hashParts.slice(1).some(p => /^(sem-?desconto|sem-?presente|nogift)$/i.test(p.trim()));
+  const noGift = hashParts.slice(1).some(p => /^(carta|sem-?desconto|sem-?presente|nogift)$/i.test(p.trim()));
   const raw = hashParts[0].replace(/[^\p{L}\s'-]/gu, "").trim();
   const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : DEFAULT_NAME;
   document.getElementById("tagName").textContent = name ? "for " + name : "for you";
