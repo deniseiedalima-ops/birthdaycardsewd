@@ -124,6 +124,17 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
 .btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--lilac);background:transparent;color:var(--ink);font:500 15px "Cinzel",serif;cursor:pointer}
 .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .note{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.pt,.pt-inline{display:none}
+.bi .pt{display:block}.bi .pt-inline{display:inline}
+.pt-h{margin:-18px 0 0;font:italic 18px "IM Fell English",serif;color:var(--parch);opacity:.85}
+.intro p .pt{font-size:15px;opacity:.85}
+.kicker .pt{font:italic 14px "IM Fell English",serif;color:#8a74b0;margin-top:1px}
+.title-pt{margin:-10px 0 16px;text-align:center;font:italic 17px "IM Fell English",serif;color:#8a74b0}
+.msg p.pt{margin:-6px 0 20px;padding-left:12px;border-left:2px solid rgba(177,156,217,.6);font:16px/1.45 "IM Fell English",serif;font-style:normal;color:#6a5288;text-align:left}
+.msg p.pt::first-letter{all:unset}
+.sign .pt{font-size:15px;color:#6a5288;font-style:normal}
+.hint b.pt{margin-bottom:4px;font-size:12px}
+.voucher .gift-pt{margin:0 0 2px;font:italic 14px "IM Fell English",serif;color:#6a5288}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 @media(max-width:600px){.stage{padding-top:84px}}
@@ -140,6 +151,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
 <main class="stage">
   <section class="intro" id="intro">
     <h1>A little magic<br>for you today</h1>
+    <p class="pt pt-h" lang="pt-BR">Um pouquinho de magia para você hoje</p>
     <button class="gift" id="gift" aria-label="Open your birthday gift">
       <span class="aura"></span>
       <span class="shadow"></span>
@@ -148,7 +160,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
       <span class="lid"><span class="bow"><i></i><i></i><b></b></span></span>
       <span class="tag" id="tagName">for Ana</span>
     </button>
-    <p>Tap the gift to break the spell</p>
+    <p>Tap the gift to break the spell<span class="pt" lang="pt-BR">Toque no presente para quebrar o feitiço</span></p>
   </section>
 
   <article class="letter" id="letter" aria-live="polite">
@@ -160,28 +172,33 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
         <circle cx="50" cy="50" r="29" fill="none" stroke="#a24f06" stroke-width="2.5" opacity=".7"/>
         <path fill="#fde3bf" opacity=".92" d="M50 31l5.6 11.4 12.6 1.8-9.1 8.9 2.2 12.5L50 59.7l-11.3 5.9 2.2-12.5-9.1-8.9 12.6-1.8z"/>
       </svg>
-      <p class="kicker">On this most magical day</p>
+      <p class="kicker">On this most magical day<span class="pt" lang="pt-BR">Neste dia tão mágico</span></p>
       <h2 class="title">Happy Birthday,<span id="nameTitle">Ana!</span></h2>
+      <p class="pt title-pt" lang="pt-BR">Feliz aniversário!</p>
       <svg class="rule" viewBox="0 0 300 14" aria-hidden="true"><path d="M0 7h125M175 7h125" stroke="currentColor" stroke-width="1"/><path d="M150 0l3 5 5 2-5 2-3 5-3-5-5-2 5-2z" fill="currentColor"/><circle cx="133" cy="7" r="2" fill="currentColor"/><circle cx="167" cy="7" r="2" fill="currentColor"/></svg>
       <div class="msg">
         <p class="w" style="--i:0">Today is all about you. Thank you for every class, every question and every brave little step you’ve taken in English this year. Watching you grow has been one of my favourite kinds of magic.</p>
+        <p class="pt w" style="--i:0" lang="pt-BR">Hoje o dia é todo seu. Obrigada por cada aula, cada pergunta e cada passinho corajoso que você deu no inglês este ano. Ver você crescer tem sido um dos meus tipos favoritos de magia.</p>
         <p class="w" style="--i:1">I hope this new year of life brings you lots of laughter, sweet surprises and so many reasons to be proud of yourself, in every language you speak.</p>
+        <p class="pt w" style="--i:1" lang="pt-BR">Espero que este novo ano de vida traga muitas risadas, surpresas doces e muitos motivos para sentir orgulho de quem você é, em todos os idiomas que você fala.</p>
         <p class="w" style="--i:2">May your day be bright, your cake be big and every wish you make come true.</p>
+        <p class="pt w" style="--i:2" lang="pt-BR">Que o seu dia seja iluminado, o seu bolo seja grande e todos os seus desejos se realizem.</p>
       </div>
-      <div class="sign w" style="--i:3">With love,<strong>Denise</strong></div>
+      <div class="sign w" style="--i:3">With love,<span class="pt" lang="pt-BR">Com carinho,</span><strong>Denise</strong></div>
 
-      <p class="hint w" style="--i:4"><b>You made it to the end!</b>Passe o dedo no cartão abaixo para raspar e descobrir uma pequena lembrancinha minha para você.</p>
+      <p class="hint w" style="--i:4"><b>You made it to the end!</b><b class="pt" lang="pt-BR">Você chegou até o fim!</b>Passe o dedo no cartão abaixo para raspar e descobrir uma pequena lembrancinha minha para você.</p>
       <div class="voucher" id="voucher" style="--n:5">
         <canvas class="scratch" id="scratch" aria-label="Raspe para revelar seu presente"></canvas>
         <div class="stamp"><div><small>R$</small><b>25</b><small>OFF</small></div></div>
         <div>
           <h2>A little gift from me to you</h2>
+          <p class="pt gift-pt" lang="pt-BR">Uma lembrancinha minha para você</p>
           <p>R$ 25 de desconto na sua próxima mensalidade.</p>
           <p class="remind">Quando for fazer o próximo pagamento, é só lembrar de depositar o valor com os R$ 25 já descontados.</p>
         </div>
       </div>
     </div>
-    <div class="actions"><button class="btn" id="again">Open it again</button></div>
+    <div class="actions"><button class="btn" id="again">Open it again<span class="pt-inline" lang="pt-BR"> · Abrir de novo</span></button></div>
   </article>
 </main>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -196,6 +213,8 @@ body{margin:0;color:var(--ink);font:17px/1.55 "IM Fell English",Georgia,serif;ov
   const raw = hashParts[0].replace(/[^\p{L}\s'-]/gu, "").trim();
   const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : DEFAULT_NAME;
   document.getElementById("tagName").textContent = name ? "for " + name : "for you";
+  const bilingual = hashParts.slice(1).some(p => /^(bilingue|bilíngue|pt)$/i.test(p.trim()));
+  if (bilingual) document.body.classList.add("bi");
   if (noGift) {
     document.getElementById("voucher").style.display = "none";
     document.querySelector(".hint").style.display = "none";

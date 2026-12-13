@@ -18,6 +18,12 @@ Para enviar **sem o desconto** (só a carta, sem a raspadinha), acrescente `/car
 https://SEU-LINK.vercel.app/#Milena/carta
 ```
 
+Para alunos iniciantes (A1), acrescente `/bilingue` para a carta vir em inglês com a tradução em português embaixo de cada parágrafo. Dá para combinar com `/carta`:
+
+```
+https://SEU-LINK.vercel.app/#Virg%C3%ADnia/carta/bilingue
+```
+
 Sem nome, o card mostra "Happy Birthday, my friend!".
 
 ## Arquivos
